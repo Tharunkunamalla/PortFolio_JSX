@@ -15,16 +15,18 @@ const socialLinks = [
 ];
 
 const navItems = [
-  {path: "/", label: "Home"},
-  {path: "/about", label: "About"},
-  {path: "/skills", label: "Skills"},
-  {path: "/projects", label: "Projects"},
-  {path: "/contact", label: "Contact"},
+  {path: "/", label: "Home", kanji: "始"},
+  {path: "/about", label: "About", kanji: "侍"},
+  {path: "/skills", label: "Skills", kanji: "術"},
+  {path: "/projects", label: "Projects", kanji: "創"},
+  {path: "/contact", label: "Contact", kanji: "信"},
 ];
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [slashingPath, setSlashingPath] = useState(null);
+  const [slashTriggerId, setSlashTriggerId] = useState(0);
   const {theme, toggleTheme} = useTheme();
   const {toggleTerminal} = useTerminal();
   const navigate = useNavigate();
@@ -44,8 +46,17 @@ const Navbar = () => {
   }, []);
 
   const handleNavClick = (path) => {
-    setIsMenuOpen(false);
-    navigate(path);
+    setSlashingPath(path);
+    setSlashTriggerId((prev) => prev + 1);
+
+    setTimeout(() => {
+      setIsMenuOpen(false);
+      navigate(path);
+    }, 180);
+
+    setTimeout(() => {
+      setSlashingPath(null);
+    }, 850);
   };
 
   const isItemActive = (path) => {
@@ -84,22 +95,60 @@ const Navbar = () => {
         <div className="hidden md:flex items-center gap-1 bg-black/5 dark:bg-white/5 p-1 rounded-full border border-black/5 dark:border-white/5 backdrop-blur-md transition-all duration-500">
           {navItems.map((item) => {
             const active = isItemActive(item.path);
+            const isSlashing = slashingPath === item.path;
 
             return (
               <button
                 key={item.path}
                 onClick={() => handleNavClick(item.path)}
-                className={`relative px-4 py-2 text-xs font-semibold tracking-[0.12em] uppercase transition-all duration-300 rounded-full group ${
+                className={`relative px-4 py-2 text-xs font-semibold tracking-[0.12em] uppercase transition-all duration-300 rounded-full group overflow-hidden select-none ${
                   active
                     ? "text-white dark:text-black font-bold"
                     : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
-                }`}
+                } ${isSlashing ? "scale-95 duration-100" : ""}`}
               >
-                <span className="relative z-10">{item.label}</span>
+                <span className="relative z-10 flex items-center justify-center">
+                  {item.label}
+                </span>
 
                 {/* Active Pill Background */}
                 {active && (
                   <span className="absolute inset-0 rounded-full bg-black dark:bg-white shadow-[0_2px_10px_rgba(0,0,0,0.2)] dark:shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all duration-300" />
+                )}
+
+                {/* Katana Iaijutsu Slash Animation on Click */}
+                {isSlashing && (
+                  <span
+                    key={`slash-${slashTriggerId}`}
+                    className="absolute inset-0 pointer-events-none z-20 overflow-hidden rounded-full"
+                  >
+                    {/* Background Kanji Watermark Flash */}
+                    <span className="absolute left-1/2 top-1/2 text-2xl font-serif font-black text-black/40 dark:text-white/50 animate-katana-kanji select-none pointer-events-none">
+                      {item.kanji}
+                    </span>
+
+                    {/* Razor-sharp Katana Blade Slash Trail */}
+                    <span className="absolute inset-[-100%] flex items-center justify-center animate-katana-blade">
+                      <span className="w-[200%] h-[2.5px] bg-gradient-to-r from-transparent via-white dark:via-white to-transparent shadow-[0_0_12px_#ffffff,0_0_4px_#38bdf8] rotate-[-35deg]" />
+                    </span>
+
+                    {/* Expanding Slice Shockwave / Spark Ring */}
+                    <span className="absolute inset-0 rounded-full border border-white/80 dark:border-white/90 animate-katana-shockwave" />
+
+                    {/* Steel Spark Particles */}
+                    <span
+                      className="absolute top-1/2 left-1/2 w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#ffffff] animate-katana-spark"
+                      style={{"--tx": "18px", "--ty": "-14px"}}
+                    />
+                    <span
+                      className="absolute top-1/2 left-1/2 w-1 h-1 rounded-full bg-sky-300 shadow-[0_0_4px_#38bdf8] animate-katana-spark"
+                      style={{"--tx": "-16px", "--ty": "12px"}}
+                    />
+                    <span
+                      className="absolute top-1/2 left-1/2 w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#ffffff] animate-katana-spark"
+                      style={{"--tx": "14px", "--ty": "16px"}}
+                    />
+                  </span>
                 )}
               </button>
             );
@@ -189,16 +238,17 @@ const Navbar = () => {
           <div className="flex flex-col space-y-6">
             {navItems.map((item, idx) => {
               const active = isItemActive(item.path);
+              const isSlashing = slashingPath === item.path;
 
               return (
                 <button
                   key={item.path}
                   onClick={() => handleNavClick(item.path)}
-                  className={`text-2xl font-display font-bold text-left transition-all duration-300 flex items-center gap-4 group ${
+                  className={`relative text-2xl font-display font-bold text-left transition-all duration-300 flex items-center gap-4 group overflow-hidden py-1 ${
                     active
                       ? "text-black dark:text-white translate-x-2"
                       : "text-zinc-400 hover:text-black dark:hover:text-white"
-                  }`}
+                  } ${isSlashing ? "scale-95" : ""}`}
                 >
                   <span className="text-xs opacity-40 font-mono">
                     0{idx + 1}
@@ -206,6 +256,19 @@ const Navbar = () => {
                   <span className="group-hover:translate-x-2 transition-transform">
                     {item.label}
                   </span>
+
+                  {/* Mobile Katana Slash line */}
+                  {isSlashing && (
+                    <span
+                      key={`mob-slash-${slashTriggerId}`}
+                      className="absolute inset-0 pointer-events-none flex items-center"
+                    >
+                      <span className="w-full h-[2px] bg-gradient-to-r from-transparent via-black dark:via-white to-transparent shadow-[0_0_8px_rgba(255,255,255,0.8)] animate-katana-blade" />
+                      <span className="absolute right-4 text-sm font-serif font-black text-black/50 dark:text-white/60 animate-katana-kanji">
+                        {item.kanji}
+                      </span>
+                    </span>
+                  )}
                 </button>
               );
             })}
