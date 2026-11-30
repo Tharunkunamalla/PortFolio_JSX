@@ -732,3 +732,21 @@ html::-webkit-scrollbar {
   animation: katana-spark 0.65s ease-out forwards;
 }
 
+@keyframes nav-aura-sweep {
+  0% {
+    transform: translateX(-100%) skewX(-15deg);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%) skewX(-15deg);
+    opacity: 0;
+  }
+}
+
+.animate-nav-aura-sweep {
+  animation: nav-aura-sweep 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+

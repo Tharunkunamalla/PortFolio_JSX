@@ -92,7 +92,21 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-1 bg-black/5 dark:bg-white/5 p-1 rounded-full border border-black/5 dark:border-white/5 backdrop-blur-md transition-all duration-500">
+        <div
+          className={`relative hidden md:flex items-center gap-1 p-1 rounded-full border backdrop-blur-md transition-all duration-500 overflow-hidden ${
+            slashingPath
+              ? "bg-black/10 dark:bg-white/10 border-black/25 dark:border-white/30 shadow-[0_0_24px_rgba(0,0,0,0.08)] dark:shadow-[0_0_24px_rgba(255,255,255,0.12)]"
+              : "bg-black/5 dark:bg-white/5 border-black/5 dark:border-white/5"
+          }`}
+        >
+          {/* Energy Sweep Across Pill on Tab Change */}
+          {slashingPath && (
+            <span
+              key={`pill-sweep-${slashTriggerId}`}
+              className="absolute inset-0 pointer-events-none bg-gradient-to-r from-transparent via-black/15 dark:via-white/20 to-transparent animate-nav-aura-sweep"
+            />
+          )}
+
           {navItems.map((item) => {
             const active = isItemActive(item.path);
             const isSlashing = slashingPath === item.path;
