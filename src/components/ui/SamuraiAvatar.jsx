@@ -3,27 +3,24 @@
 import React, {useState, useEffect} from "react";
 import {Github, Linkedin, Instagram} from "lucide-react";
 
-const KANJI_LIST = [
-  {char: "侍", title: "Samurai (Warrior)"},
-  {char: "武", title: "Bushi (Martial Spirit)"},
-  {char: "道", title: "Dō (The Way)"},
-  {char: "刃", title: "Yaiba (Blade)"},
-  {char: "心", title: "Kokoro (Heart/Mind)"},
-  {char: "影", title: "Kage (Shadow)"},
+const NAME_GLYPHS = [
+  {char: "タ", title: "Ta (Tharun)"},
+  {char: "ル", title: "Ru (Tharun)"},
+  {char: "ン", title: "N (Tharun)"},
 ];
 
 const SamuraiAvatar = () => {
   const [activeKanjiIndex, setActiveKanjiIndex] = useState(0);
 
-  // Cycle ambient background kanji periodically
+  // Cycle ambient background name glyphs periodically
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveKanjiIndex((prev) => (prev + 1) % KANJI_LIST.length);
+      setActiveKanjiIndex((prev) => (prev + 1) % NAME_GLYPHS.length);
     }, 4000);
     return () => clearInterval(interval);
   }, []);
 
-  const activeKanji = KANJI_LIST[activeKanjiIndex];
+  const activeKanji = NAME_GLYPHS[activeKanjiIndex];
 
   return (
     <div className="relative flex flex-col items-center justify-center select-none">
@@ -34,14 +31,6 @@ const SamuraiAvatar = () => {
         {/* Outer Rotating Ensō Ring */}
         <div className="w-[330px] h-[330px] sm:w-[380px] sm:h-[380px] md:w-[420px] md:h-[420px] rounded-full border border-dashed border-zinc-400/25 dark:border-zinc-700/35 animate-[spin_50s_linear_infinite] flex items-center justify-center">
           <div className="w-[90%] h-[90%] rounded-full border border-zinc-300/20 dark:border-white/10 animate-[spin_30s_linear_infinite_reverse]" />
-        </div>
-
-        {/* Ambient Floating Calligraphy Kanji Watermark */}
-        <div
-          className="absolute -top-6 -right-6 text-7xl sm:text-8xl font-black text-zinc-900/[0.04] dark:text-white/[0.06] select-none font-serif tracking-widest transition-opacity duration-1000 pointer-events-none"
-          title={activeKanji.title}
-        >
-          {activeKanji.char}
         </div>
       </div>
 
@@ -70,6 +59,22 @@ const SamuraiAvatar = () => {
 
 
           </div>
+        </div>
+
+        {/* ======================================================================= */}
+        {/* ⚔️ Anime-Styled Floating Katakana & Katana Slash (Top-Right)            */}
+        {/* ======================================================================= */}
+        <div
+          className="absolute -top-8 -right-8 z-30 flex flex-col items-center select-none pointer-events-none"
+          title={activeKanji.title}
+        >
+          <span
+            key={activeKanji.char}
+            className="text-6xl sm:text-7xl font-black font-serif italic -skew-x-12 text-red-500 drop-shadow-[0_0_18px_rgba(239,68,68,0.65)] leading-none"
+          >
+            {activeKanji.char}
+          </span>
+          <span className="mt-1 w-12 h-[2px] bg-gradient-to-r from-transparent via-red-500 to-transparent -rotate-12 opacity-80" />
         </div>
 
         {/* ======================================================================= */}
