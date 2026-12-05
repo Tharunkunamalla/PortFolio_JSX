@@ -21,6 +21,7 @@ const About = () => {
   const headingRef = useRef(null);
   const [activeTab, setActiveTab] = useState("Experience");
   const [photos, setPhotos] = useState([]);
+  const [loadedPhotos, setLoadedPhotos] = useState({});
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   const [sourceRect, setSourceRect] = useState(null);
 
@@ -262,18 +263,39 @@ const About = () => {
                 className="max-h-[580px] overflow-y-auto overscroll-contain touch-pan-y pr-2 terminal-scrollbar"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {photos.map((photo) => (
+                  {photos.map((photo) => {
+                    const isLoaded = !!loadedPhotos[photo.id];
+                    return (
                     <div
                       key={photo.id}
                       onClick={(e) => handleOpenPhoto(photo, e)}
                       className="group relative h-56 sm:h-64 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800/90 bg-zinc-100 dark:bg-black cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300"
                     >
+                      {/* Anime-Styled Skeleton Loader */}
+                      {!isLoaded && (
+                        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-zinc-200 dark:bg-zinc-900 animate-pulse">
+                          <div className="w-10 h-10 rounded-full border-2 border-dashed border-red-500/50 animate-[spin_4s_linear_infinite] flex items-center justify-center mb-2">
+                            <span className="text-xs font-black font-serif text-red-500/70">
+                              写
+                            </span>
+                          </div>
+                          <span className="text-[10px] font-mono tracking-widest uppercase text-zinc-500 dark:text-zinc-400">
+                            読込中...
+                          </span>
+                        </div>
+                      )}
+
                       {/* Photo Image */}
                       <img
                         src={photo.src}
                         alt={photo.title}
                         loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
+                        onLoad={() =>
+                          setLoadedPhotos((prev) => ({...prev, [photo.id]: true}))
+                        }
+                        className={`w-full h-full object-cover group-hover:scale-108 transition-all duration-700 ease-out ${
+                          isLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105"
+                        }`}
                       />
 
                       {/* Dark gradient overlay for readability */}
@@ -292,7 +314,8 @@ const About = () => {
                         </span>
                       </div>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             ) : activeTab === "Anime" ? (
