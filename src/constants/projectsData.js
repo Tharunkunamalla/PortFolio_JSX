@@ -12,7 +12,7 @@ export const webProjects = [
       "JavaScript",
       "PDF / ZIP Export",
     ],
-    liveLink: "https://tharunkunamalla.github.io/mangoa/",
+    liveLink: "https://mangoa-jade.vercel.app/",
     codeLink: "https://github.com/Tharunkunamalla/mangoa",
   },
   {
