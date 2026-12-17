@@ -134,8 +134,8 @@ const Home = () => {
         loaderTopRef.current,
         {
           yPercent: -100,
-          duration: 0.65,
-          ease: "power4.inOut",
+          duration: 1.0,
+          ease: "power3.inOut",
         },
         "<",
       )
@@ -143,8 +143,8 @@ const Home = () => {
         loaderBottomRef.current,
         {
           yPercent: 100,
-          duration: 0.65,
-          ease: "power4.inOut",
+          duration: 1.0,
+          ease: "power3.inOut",
           onComplete: () => {
             setIsLoading(false);
           },
