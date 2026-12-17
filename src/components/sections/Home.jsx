@@ -68,6 +68,10 @@ const Home = () => {
   const exploreRef = useRef(null);
   const bubblesContainerRef = useRef(null);
   const loaderRef = useRef(null);
+  const loaderTopRef = useRef(null);
+  const loaderBottomRef = useRef(null);
+  const loaderSlashRef = useRef(null);
+  const loaderGifRef = useRef(null);
   const viewsRef = useRef(null);
 
   useEffect(() => {
@@ -109,14 +113,44 @@ const Home = () => {
     if (!container || !loader) return;
 
     const loadingTl = gsap.timeline({delay: 1.2});
-    loadingTl.to(loader, {
-      yPercent: -100,
-      duration: 0.8,
-      ease: "power4.inOut",
-      onComplete: () => {
-        setIsLoading(false);
-      },
-    });
+    loadingTl
+      .to(loaderGifRef.current, {
+        opacity: 0,
+        scale: 0.9,
+        duration: 0.2,
+        ease: "power2.in",
+      })
+      .fromTo(
+        loaderSlashRef.current,
+        {scaleX: 0, opacity: 1},
+        {scaleX: 1, opacity: 1, duration: 0.18, ease: "power4.out"},
+        "<",
+      )
+      .to(
+        loaderSlashRef.current,
+        {opacity: 0, duration: 0.15},
+      )
+      .to(
+        loaderTopRef.current,
+        {
+          yPercent: -100,
+          duration: 0.65,
+          ease: "power4.inOut",
+        },
+        "<",
+      )
+      .to(
+        loaderBottomRef.current,
+        {
+          yPercent: 100,
+          duration: 0.65,
+          ease: "power4.inOut",
+          onComplete: () => {
+            setIsLoading(false);
+          },
+        },
+        "<",
+      );
 
     let running = true;
     function addBubble() {
@@ -137,18 +171,39 @@ const Home = () => {
 
   return (
     <>
-      {/* Loading Screen */}
+      {/* Loading Screen (Split-Half Katana Cut) */}
       {isLoading && (
         <div
           ref={loaderRef}
           data-app-loader="true"
-          className="fixed inset-0 z-[100] bg-black flex items-center justify-center transition-all duration-500 overflow-hidden"
+          className="fixed inset-0 z-[100] pointer-events-none overflow-hidden"
         >
-          <img
-            src="/assets/newload.gif"
-            alt="Loading..."
-            className="w-48 h-48 sm:w-64 sm:h-64 object-contain mix-blend-screen pointer-events-none select-none"
+          {/* Top Half */}
+          <div
+            ref={loaderTopRef}
+            className="absolute top-0 left-0 right-0 h-1/2 bg-black"
           />
+          {/* Bottom Half */}
+          <div
+            ref={loaderBottomRef}
+            className="absolute bottom-0 left-0 right-0 h-1/2 bg-black"
+          />
+          {/* Center Katana Slash Line */}
+          <div
+            ref={loaderSlashRef}
+            className="absolute top-1/2 left-0 right-0 h-[2px] -translate-y-1/2 bg-white origin-center opacity-0"
+          />
+          {/* Centered Loading GIF */}
+          <div
+            ref={loaderGifRef}
+            className="absolute inset-0 flex items-center justify-center"
+          >
+            <img
+              src="/assets/newload.gif"
+              alt="Loading..."
+              className="w-48 h-48 sm:w-64 sm:h-64 object-contain mix-blend-screen pointer-events-none select-none"
+            />
+          </div>
         </div>
       )}
 
