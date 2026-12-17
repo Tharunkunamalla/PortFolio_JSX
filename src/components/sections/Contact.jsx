@@ -15,6 +15,7 @@ const Contact = () => {
   const sectionRef = useRef(null);
   const headingRef = useRef(null);
   const formRef = useRef(null);
+  const [bgLoaded, setBgLoaded] = useState(false);
   const infoRef = useRef(null);
 
   const [formData, setFormData] = useState({
@@ -135,7 +136,10 @@ const Contact = () => {
           alt="Contact Background"
           loading="eager"
           fetchPriority="high"
-          className="w-full h-full object-cover opacity-35 dark:opacity-40 filter contrast-125 brightness-95"
+          onLoad={() => setBgLoaded(true)}
+          className={`w-full h-full object-cover filter contrast-125 brightness-95 transition-opacity duration-700 ${
+            bgLoaded ? "opacity-35 dark:opacity-40" : "opacity-0"
+          }`}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-white/85 via-white/55 to-white/85 dark:from-[#09090b]/85 dark:via-[#09090b]/55 dark:to-[#09090b]/85" />
       </div>
