@@ -1,5 +1,40 @@
 export const webProjects = [
   {
+    id: 101,
+    title: "Mangoa",
+    description:
+      "A React-powered Chrome Side Panel extension for saving image-based manga chapters as a single PDF or a ZIP of numbered images, completely in-memory with no backend or analytics. Use Case: Save manga chapters before a bus or train ride so you can read offline on your phone or computer even when there is no signal or in a tunnel. It automatically scrolls the active chapter tab in DOM order, deduplicates image URLs, lets you preview thumbnails and deselect unrelated images, and exports cleanly to PDF or ZIP.",
+    image: "/assets/mangoa.jpg",
+    technologies: [
+      "React",
+      "Chrome Extension (MV3)",
+      "Side Panel API",
+      "JavaScript",
+      "PDF / ZIP Export",
+    ],
+    liveLink: "https://tharunkunamalla.github.io/mangoa/",
+    codeLink: "https://github.com/Tharunkunamalla/mangoa",
+  },
+  {
+    id: 102,
+    title: "DeployGuard",
+    description:
+      "Deploy confidently, monitor continuously, and resolve faster. DeployGuard unifies live service health checks, availability, P95 latency, incident tracking, and GitHub deployment correlation in one React dashboard. It supports scheduled and on-demand monitors across environments, automatic incident opening and recovery, real-time Socket.IO updates, and email/in-app alerts for teams.",
+    image: "/assets/deployguard.png",
+    technologies: [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Socket.IO",
+      "MongoDB",
+      "Docker Compose",
+    ],
+    liveLink: "https://deployguard-eight.vercel.app/",
+    codeLink: "https://github.com/Tharunkunamalla/DeployGaurd",
+  },
+  {
     id: 100,
     title: "MythWeaver",
     description:
