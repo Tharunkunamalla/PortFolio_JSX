@@ -1,4 +1,4 @@
-import {useEffect, useRef} from "react";
+import {useEffect, useRef, useState} from "react";
 import {gsap} from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import {Cpu, Globe, Terminal, Layers} from "lucide-react";
@@ -62,6 +62,7 @@ const SkillsMarquee = ({skills}) => {
 
 const Skills = () => {
   const sectionRef = useRef(null);
+  const [bgLoaded, setBgLoaded] = useState(false);
   const headingRef = useRef(null);
 
   useEffect(() => {
@@ -106,8 +107,11 @@ const Skills = () => {
           muted
           playsInline
           preload="auto"
+          onCanPlay={() => setBgLoaded(true)}
           src="/assets/skill-vid.mp4"
-          className="w-full h-full object-cover opacity-35 dark:opacity-40 filter contrast-125 brightness-90"
+          className={`w-full h-full object-cover filter contrast-125 brightness-90 transition-opacity duration-700 ${
+            bgLoaded ? "opacity-35 dark:opacity-40" : "opacity-0"
+          }`}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/40 to-white/90 dark:from-[#09090b]/80 dark:via-[#09090b]/40 dark:to-[#09090b]/90" />
       </div>
