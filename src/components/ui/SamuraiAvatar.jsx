@@ -70,11 +70,11 @@ const SamuraiAvatar = () => {
         >
           <span
             key={activeKanji.char}
-            className="text-6xl sm:text-7xl font-black font-serif italic -skew-x-12 text-red-500 drop-shadow-[0_0_18px_rgba(239,68,68,0.65)] leading-none"
+            className="text-6xl sm:text-7xl font-black font-serif italic -skew-x-12 text-zinc-500 dark:text-zinc-400 drop-shadow-[0_0_12px_rgba(113,113,122,0.35)] leading-none"
           >
             {activeKanji.char}
           </span>
-          <span className="mt-1 w-12 h-[2px] bg-gradient-to-r from-transparent via-red-500 to-transparent -rotate-12 opacity-80" />
+          <span className="mt-1 w-12 h-[2px] bg-gradient-to-r from-transparent via-zinc-500 dark:via-zinc-400 to-transparent -rotate-12 opacity-70" />
         </div>
 
         {/* ======================================================================= */}
