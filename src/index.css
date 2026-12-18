@@ -750,3 +750,29 @@ html::-webkit-scrollbar {
   animation: nav-aura-sweep 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+
+.theme-switching *, .theme-switching { transition: none !important; }
+
+/* Hold both theme snapshots while the live canvas traces their boundary. */
+@keyframes theme-hold {
+  from, to { opacity: 1; }
+}
+
+[data-theme-sweep]::view-transition-group(root),
+[data-theme-sweep]::view-transition-group(tendrils),
+[data-theme-sweep]::view-transition-new(tendrils),
+[data-theme-sweep]::view-transition-old(root),
+[data-theme-sweep]::view-transition-new(root) {
+  animation: theme-hold 2s linear both;
+  mix-blend-mode: normal;
+}
+
+[data-theme-sweep="grow"]::view-transition-new(root),
+[data-theme-sweep="shrink"]::view-transition-old(root) {
+  z-index: 1;
+  clip-path: var(--theme-radius);
+}
+
+[data-theme-sweep]::view-transition-group(tendrils) {
+  z-index: 2;
+}

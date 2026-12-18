@@ -1,4 +1,6 @@
-import {createContext, useContext, useState, useEffect} from "react";
+import {createContext, useContext, useRef, useState, useEffect} from "react";
+
+import {animateTheme} from "./animateTheme.js";
 
 const ThemeContext = createContext(undefined);
 
@@ -15,14 +17,21 @@ export const ThemeProvider = ({children}) => {
     }
   }, []);
 
-  const toggleTheme = () => {
-    const newTheme = theme === "dark" ? "light" : "dark";
-    setTheme(newTheme);
-    localStorage.setItem("theme", newTheme);
-    document.documentElement.classList.toggle("dark", newTheme === "dark");
+  const cancel = useRef();
+  useEffect(() => () => cancel.current?.(), []);
+
+  const toggleTheme = (event) => {
+    cancel.current?.();
+    const dark = theme !== 'dark';
+    cancel.current = animateTheme(event.currentTarget, dark, () => applyTheme(dark ? 'dark' : 'light'));
   };
 
   const changeTheme = (newTheme) => {
+    cancel.current?.();
+    applyTheme(newTheme);
+  };
+
+  const applyTheme = (newTheme) => {
     if (newTheme !== "dark" && newTheme !== "light") return;
     setTheme(newTheme);
     localStorage.setItem("theme", newTheme);
